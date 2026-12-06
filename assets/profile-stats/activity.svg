@@ -13,7 +13,7 @@
   <text x="54" y="163" fill="#8E8E8E" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, monospace" font-size="12">61</text>
   <line x1="68" y1="114" x2="804" y2="114" stroke="#242424" stroke-width="1"/>
   <text x="54" y="119" fill="#8E8E8E" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, monospace" font-size="12">81</text>
-  <polyline points="68.00,290.00 134.91,263.36 201.82,124.00 268.73,240.81 335.64,283.85 402.55,290.00 469.45,210.07 536.36,290.00 603.27,281.80 670.18,290.00 737.09,177.28 804.00,283.85" fill="none" stroke="#F7F7F7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="68.00,290.00 134.91,263.36 201.82,124.00 268.73,240.81 335.64,283.85 402.55,290.00 469.45,210.07 536.36,290.00 603.27,281.80 670.18,290.00 737.09,179.33 804.00,281.80" fill="none" stroke="#F7F7F7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
   <circle cx="68.00" cy="290.00" r="4.5" fill="#CFCFCF" stroke="#050505" stroke-width="2"/>
   <text x="68.00" y="318" text-anchor="middle" fill="#8E8E8E" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, monospace" font-size="12">Jan</text>
   <circle cx="134.91" cy="263.36" r="4.5" fill="#CFCFCF" stroke="#050505" stroke-width="2"/>
@@ -34,9 +34,9 @@
   <text x="603.27" y="318" text-anchor="middle" fill="#8E8E8E" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, monospace" font-size="12">Sep</text>
   <circle cx="670.18" cy="290.00" r="4.5" fill="#CFCFCF" stroke="#050505" stroke-width="2"/>
   <text x="670.18" y="318" text-anchor="middle" fill="#8E8E8E" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, monospace" font-size="12">Oct</text>
-  <circle cx="737.09" cy="177.28" r="4.5" fill="#CFCFCF" stroke="#050505" stroke-width="2"/>
+  <circle cx="737.09" cy="179.33" r="4.5" fill="#CFCFCF" stroke="#050505" stroke-width="2"/>
   <text x="737.09" y="318" text-anchor="middle" fill="#8E8E8E" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, monospace" font-size="12">Nov</text>
-  <circle cx="804.00" cy="283.85" r="5.5" fill="#F7F7F7" stroke="#050505" stroke-width="2"/>
+  <circle cx="804.00" cy="281.80" r="5.5" fill="#F7F7F7" stroke="#050505" stroke-width="2"/>
   <text x="804.00" y="318" text-anchor="middle" fill="#8E8E8E" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, monospace" font-size="12">Dec</text>
   <line x1="68" y1="290" x2="804" y2="290" stroke="#8E8E8E" stroke-width="1.5"/>
 </svg>
