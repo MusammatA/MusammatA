@@ -1,14 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="860" height="426" viewBox="0 0 860 426" role="img" aria-labelledby="title desc">
-  <title>Bugs fixed in other people&#x27;s projects</title>
-  <desc>Bugs fixed in other people&#x27;s projects</desc>
+  <title>Bugs slayed by Bjorn in other people&#x27;s projects</title>
+  <desc>Bugs slayed by Bjorn in other people&#x27;s projects</desc>
   <rect x="1" y="1" width="858" height="424" rx="28" fill="#050505" stroke="#232323" stroke-width="2"/>
-  <text x="36" y="60" fill="#F7F7F7" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, monospace" font-size="24" font-weight="700">Bugs fixed in other people&#x27;s projects</text>
-  <text x="36" y="88" fill="#B8B8B8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, monospace" font-size="15">Reviewed and merged by the maintainers of open-source projects</text>
+  <text x="36" y="60" fill="#F7F7F7" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, monospace" font-size="24" font-weight="700">Bugs slayed by Bjorn in other people&#x27;s projects</text>
+  <text x="36" y="88" fill="#B8B8B8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, monospace" font-size="15">Bjorn is the AI bug hunter I built. Maintainers reviewed and merged every fix.</text>
   <rect x="36" y="112" width="252" height="88" rx="18" fill="#0D0D0D" stroke="#242424"/>
-  <text x="54" y="142" fill="#B8B8B8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, monospace" font-size="14">Bug fixes merged</text>
+  <text x="54" y="142" fill="#B8B8B8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, monospace" font-size="14">Bugs slayed</text>
   <text x="54" y="180" fill="#F7F7F7" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, monospace" font-size="34" font-weight="700">6</text>
   <rect x="304" y="112" width="252" height="88" rx="18" fill="#0D0D0D" stroke="#242424"/>
-  <text x="322" y="142" fill="#B8B8B8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, monospace" font-size="14">Projects helped</text>
+  <text x="322" y="142" fill="#B8B8B8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, monospace" font-size="14">Projects defended</text>
   <text x="322" y="180" fill="#F7F7F7" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, monospace" font-size="34" font-weight="700">4</text>
   <rect x="572" y="112" width="252" height="88" rx="18" fill="#0D0D0D" stroke="#242424"/>
   <text x="590" y="142" fill="#B8B8B8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, monospace" font-size="14">Their combined stars</text>

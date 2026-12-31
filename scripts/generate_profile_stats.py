@@ -29,6 +29,7 @@ FIXES_START = "<!-- bug-fixes:start -->"
 FIXES_END = "<!-- bug-fixes:end -->"
 # Class and team repos are left out: only fixes merged into established public projects count.
 MIN_PROJECT_STARS = 100
+BJORN_URL = "https://github.com/MusammatA/bjorn-bugfinder"
 MAX_FIX_PROJECTS = 6
 MAX_FIXES_PER_PROJECT = 3
 FIX_TITLE_RE = re.compile(r"^(?:bug)?fix(?:\([^)]*\))?!?:\s*|^fix(?:es|ed)?\s+", re.IGNORECASE)
@@ -482,13 +483,13 @@ def render_bug_fixes(projects: list[dict[str, Any]]) -> None:
     shown = projects[:MAX_FIX_PROJECTS]
     list_y = 244
     row_h = 42
-    lines = render_card_shell("Bugs fixed in other people's projects", height=list_y + len(shown) * row_h + 14)
+    lines = render_card_shell("Bugs slayed by Bjorn in other people's projects", height=list_y + len(shown) * row_h + 14)
     lines.append(
-        f'  <text x="36" y="88" fill="{TEXT_SECONDARY}" font-family="{FONT_STACK}" font-size="15">Reviewed and merged by the maintainers of open-source projects</text>'
+        f'  <text x="36" y="88" fill="{TEXT_SECONDARY}" font-family="{FONT_STACK}" font-size="15">Bjorn is the AI bug hunter I built. Maintainers reviewed and merged every fix.</text>'
     )
     metrics = [
-        ("Bug fixes merged", format_int(sum(len(project["fixes"]) for project in projects))),
-        ("Projects helped", format_int(len(projects))),
+        ("Bugs slayed", format_int(sum(len(project["fixes"]) for project in projects))),
+        ("Projects defended", format_int(len(projects))),
         ("Their combined stars", format_stars(sum(project["stars"] for project in projects))),
     ]
     for idx, (label, value) in enumerate(metrics):
@@ -528,11 +529,14 @@ def build_fixes_markdown(projects: list[dict[str, Any]]) -> str:
         {"q": f"is:pr is:merged author:{USERNAME} -user:{USERNAME}", "type": "pullrequests"}
     )
     total = sum(len(project["fixes"]) for project in projects)
-    alt = f"{plural(total, 'bug fix', 'bug fixes')} merged into {plural(len(projects), 'open-source project', 'open-source projects')}"
+    alt = f"{plural(total, 'bug', 'bugs')} slayed by Bjorn, with fixes merged into {plural(len(projects), 'open-source project', 'open-source projects')}"
     lines = [
         '<p align="center">',
         f'  <a href="{escape(search)}"><img src="./assets/profile-stats/bug-fixes.svg" alt="{alt}" width="99%" /></a>',
         "</p>",
+        "",
+        f"**Slayed by [Bjorn]({BJORN_URL})**, the AI bug hunter I built. "
+        "He finds bugs in open-source projects, proves they are real, and sends the fix. These were accepted:",
         "",
     ]
     for project in projects[:MAX_FIX_PROJECTS]:

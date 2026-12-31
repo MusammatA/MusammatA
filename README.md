@@ -4,8 +4,10 @@
 
 <!-- bug-fixes:start -->
 <p align="center">
-  <a href="https://github.com/search?q=is%3Apr+is%3Amerged+author%3AMusammatA+-user%3AMusammatA&amp;type=pullrequests"><img src="./assets/profile-stats/bug-fixes.svg" alt="6 bug fixes merged into 4 open-source projects" width="99%" /></a>
+  <a href="https://github.com/search?q=is%3Apr+is%3Amerged+author%3AMusammatA+-user%3AMusammatA&amp;type=pullrequests"><img src="./assets/profile-stats/bug-fixes.svg" alt="6 bugs slayed by Bjorn, with fixes merged into 4 open-source projects" width="99%" /></a>
 </p>
+
+**Slayed by [Bjorn](https://github.com/MusammatA/bjorn-bugfinder)**, the AI bug hunter I built. He finds bugs in open-source projects, proves they are real, and sends the fix. These were accepted:
 
 - **[ArchiveBox/ArchiveBox](https://github.com/ArchiveBox/ArchiveBox)**
   - Keep encoded brackets in credentials from aborting URL lookup ([#2086](https://github.com/ArchiveBox/ArchiveBox/pull/2086))
