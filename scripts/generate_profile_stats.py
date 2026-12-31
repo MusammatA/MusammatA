@@ -1,4 +1,4 @@
-"""Generate monochrome GitHub profile stat cards.
+"""Generate Bjorn-themed GitHub profile stat cards.
 
 This module intentionally keeps the runtime dependency surface small:
 it uses only the Python standard library and the public GitHub REST API.
@@ -42,14 +42,15 @@ API_MAX_RETRIES = 3
 MAX_PAGE_SIZE = 100
 GITHUB_USERNAME_RE = re.compile(r"^[A-Za-z\d](?:[A-Za-z\d]|-(?=[A-Za-z\d])){0,38}$")
 
-CARD_BG = "#050505"
-CARD_BORDER = "#232323"
-TEXT_PRIMARY = "#F7F7F7"
-TEXT_SECONDARY = "#B8B8B8"
-TEXT_MUTED = "#8E8E8E"
-GRID = "#242424"
-BAR_PRIMARY = "#F7F7F7"
-BAR_SECONDARY = "#CFCFCF"
+SCENERY_HEIGHT = 112
+CARD_BG = "#0A2A2C"
+CARD_BORDER = "#8A5A30"
+TEXT_PRIMARY = "#FFFFFF"
+TEXT_SECONDARY = "#A9DCC0"
+TEXT_MUTED = "#A9DCC0"
+GRID = "#2F6F62"
+BAR_PRIMARY = "#FFC76B"
+BAR_SECONDARY = "#F3EAD2"
 FONT_STACK = "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, monospace"
 
 
@@ -268,17 +269,25 @@ def format_int(value: int) -> str:
 
 def render_card_shell(
     title: str,
-    width: int = 860,
     height: int = 320,
-    title_size: int = 24,
+    title_size: int = 28,
+    seed: int = 1,
 ) -> list[str]:
+    """Open a card on Bjorn's mountain backdrop. The bottom SCENERY_HEIGHT pixels are scenery."""
+
+    width = bjorn_scene.WIDTH * bjorn_scene.PIXEL
     return [
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-labelledby="title desc">',
-        f"  <title>{escape(title)}</title>",
-        f"  <desc>{escape(title)}</desc>",
-        f'  <rect x="1" y="1" width="{width - 2}" height="{height - 2}" rx="28" fill="{CARD_BG}" stroke="{CARD_BORDER}" stroke-width="2"/>',
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-labelledby="title">',
+        f'  <title id="title">{escape(title)}</title>',
+        *bjorn_scene.render_backdrop(height, seed),
         f'  <text x="36" y="60" fill="{TEXT_PRIMARY}" font-family="{FONT_STACK}" font-size="{title_size}" font-weight="700">{escape(title)}</text>',
     ]
+
+
+def card_height(content: int) -> int:
+    """Add room for the scenery and round up to whole art pixels."""
+
+    return -(-(content + SCENERY_HEIGHT) // bjorn_scene.PIXEL) * bjorn_scene.PIXEL
 
 
 def save_svg(path: Path, lines: list[str]) -> None:
@@ -290,7 +299,7 @@ def render_overview(user: dict[str, Any], repos: list[dict[str, Any]], height: i
     total_stars = sum(int(repo.get("stargazers_count", 0)) for repo in repos)
     total_forks = sum(int(repo.get("forks_count", 0)) for repo in repos)
     total_open_issues = sum(int(repo.get("open_issues_count", 0)) for repo in repos)
-    lines = render_card_shell("Overall contribution metrics", height=height)
+    lines = render_card_shell("Overall contribution metrics", height=height, seed=4)
     metrics = [
         ("Public repos", format_int(int(user.get("public_repos", 0)))),
         ("Followers", format_int(int(user.get("followers", 0)))),
@@ -299,11 +308,11 @@ def render_overview(user: dict[str, Any], repos: list[dict[str, Any]], height: i
         ("Total forks", format_int(total_forks)),
         ("Open issues", format_int(total_open_issues)),
     ]
-    block_w = 214
+    block_w = 252
     block_h = 88
     start_x = 36
     start_y = 96
-    gap_x = 22
+    gap_x = 16
     gap_y = 20
 
     for idx, (label, value) in enumerate(metrics):
@@ -312,10 +321,10 @@ def render_overview(user: dict[str, Any], repos: list[dict[str, Any]], height: i
         x = start_x + col * (block_w + gap_x)
         y = start_y + row * (block_h + gap_y)
         lines.append(
-            f'  <rect x="{x}" y="{y}" width="{block_w}" height="{block_h}" rx="18" fill="#0D0D0D" stroke="{GRID}"/>'
+            f'  <rect x="{x}" y="{y}" width="{block_w}" height="{block_h}" rx="18" fill="{CARD_BG}" fill-opacity=".82" stroke="{CARD_BORDER}" stroke-width="2"/>'
         )
         lines.append(
-            f'  <text x="{x + 18}" y="{y + 34}" fill="{TEXT_SECONDARY}" font-family="{FONT_STACK}" font-size="13">{escape(label)}</text>'
+            f'  <text x="{x + 18}" y="{y + 34}" fill="{TEXT_SECONDARY}" font-family="{FONT_STACK}" font-size="18">{escape(label)}</text>'
         )
         lines.append(
             f'  <text x="{x + 18}" y="{y + 68}" fill="{TEXT_PRIMARY}" font-family="{FONT_STACK}" font-size="34" font-weight="700">{escape(value)}</text>'
@@ -328,8 +337,8 @@ def render_overview(user: dict[str, Any], repos: list[dict[str, Any]], height: i
 def render_languages(language_totals: list[tuple[str, int]]) -> None:
     total_bytes = sum(byte_count for _, byte_count in language_totals) or 1
     count = max(1, len(language_totals))
-    height = max(360, 102 + count * 42)
-    lines = render_card_shell("Language distribution", height=height)
+    height = card_height(max(300, 90 + count * 42))
+    lines = render_card_shell("Language distribution", height=height, seed=9)
     chart_x = 36
     chart_y = 108
     bar_w = 520
@@ -338,12 +347,12 @@ def render_languages(language_totals: list[tuple[str, int]]) -> None:
     palette = [
         BAR_PRIMARY,
         BAR_SECONDARY,
-        "#B5B5B5",
-        "#9B9B9B",
-        "#7F7F7F",
-        "#6C6C6C",
-        "#585858",
-        "#454545",
+        "#8EE07A",
+        "#58B85C",
+        "#57B7A5",
+        "#E68D3D",
+        "#B64843",
+        "#AFB8C2",
     ]
 
     for idx, (language, byte_count) in enumerate(language_totals):
@@ -352,16 +361,16 @@ def render_languages(language_totals: list[tuple[str, int]]) -> None:
         percent = (byte_count / total_bytes) * 100
         fill = palette[min(idx, len(palette) - 1)]
         lines.append(
-            f'  <text x="{chart_x}" y="{y - 10}" fill="{TEXT_SECONDARY}" font-family="{FONT_STACK}" font-size="13">{escape(language)}</text>'
+            f'  <text x="{chart_x}" y="{y - 7}" fill="{TEXT_SECONDARY}" font-family="{FONT_STACK}" font-size="18">{escape(language)}</text>'
         )
         lines.append(
-            f'  <rect x="{chart_x}" y="{y}" width="{bar_w}" height="{bar_h}" rx="9" fill="#111111" stroke="{GRID}"/>'
+            f'  <rect x="{chart_x}" y="{y}" width="{bar_w}" height="{bar_h}" rx="9" fill="{CARD_BG}" stroke="{CARD_BORDER}"/>'
         )
         lines.append(
             f'  <rect x="{chart_x}" y="{y}" width="{width}" height="{bar_h}" rx="9" fill="{fill}"/>'
         )
         lines.append(
-            f'  <text x="{chart_x + bar_w + 18}" y="{y + 13}" fill="{TEXT_PRIMARY}" font-family="{FONT_STACK}" font-size="13">{percent:0.1f}%</text>'
+            f'  <text x="{chart_x + bar_w + 18}" y="{y + 14}" fill="{TEXT_PRIMARY}" font-family="{FONT_STACK}" font-size="18">{percent:0.1f}%</text>'
         )
 
     lines.append("</svg>")
@@ -369,7 +378,7 @@ def render_languages(language_totals: list[tuple[str, int]]) -> None:
 
 
 def render_commits_by_month(month_labels: list[str], monthly_counts: list[int]) -> None:
-    lines = render_card_shell("Commits by month", width=860, height=360, title_size=22)
+    lines = render_card_shell("Commits by month", height=card_height(330), seed=14)
     chart_x = 68
     chart_y = 290
     chart_h = 176
@@ -504,7 +513,7 @@ def render_bug_fixes(projects: list[dict[str, Any]]) -> None:
     shown = projects[:MAX_FIX_PROJECTS]
     for idx, project in enumerate(shown):
         y = 184 + idx * 28
-        lines.append(f"  {bjorn_scene.shamrock_icon(35, y - 15)}")
+        lines.append(f"  {bjorn_scene.axe_icon(36, y - 16)}")
         lines.append(text(64, y, 17, "#FFFFFF", project["name"].split("/")[1][:22], bold))
         lines.append(text(312, y, 15, "#A9DCC0", f"{format_stars(project['stars'])} ★"))
         lines.append(text(400, y, 15, "#FFC76B", f"×{len(project['fixes'])}", bold))
@@ -561,7 +570,7 @@ def main() -> None:
     languages = aggregate_languages(repos)
     month_labels, month_counts = monthly_commit_counts(repos)
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
-    top_card_height = max(360, 102 + len(languages) * 42)
+    top_card_height = card_height(max(300, 90 + len(languages) * 42))
     render_overview(user, repos, top_card_height)
     render_languages(languages or [("No language data yet", 1)])
     render_commits_by_month(month_labels, month_counts)
