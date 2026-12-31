@@ -20,18 +20,20 @@ import json
 import os
 import re
 import subprocess
+import sys
 
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+import bjorn_scene  # noqa: E402
+
 OUTPUT_DIR = ROOT / "assets" / "profile-stats"
 README_PATH = ROOT / "README.md"
 FIXES_START = "<!-- bug-fixes:start -->"
 FIXES_END = "<!-- bug-fixes:end -->"
 # Class and team repos are left out: only fixes merged into established public projects count.
 MIN_PROJECT_STARS = 100
-BJORN_URL = "https://github.com/MusammatA/bjorn-bugfinder"
-MAX_FIX_PROJECTS = 6
-MAX_FIXES_PER_PROJECT = 3
+MAX_FIX_PROJECTS = 4
 FIX_TITLE_RE = re.compile(r"^(?:bug)?fix(?:\([^)]*\))?!?:\s*|^fix(?:es|ed)?\s+", re.IGNORECASE)
 API_ROOT = "https://api.github.com"
 LOCAL_TZ = ZoneInfo("America/Detroit")
@@ -480,74 +482,58 @@ def plural(count: int, one: str, many: str) -> str:
 
 
 def render_bug_fixes(projects: list[dict[str, Any]]) -> None:
-    shown = projects[:MAX_FIX_PROJECTS]
-    list_y = 244
-    row_h = 42
-    lines = render_card_shell("Bugs slayed by Bjorn in other people's projects", height=list_y + len(shown) * row_h + 14)
-    lines.append(
-        f'  <text x="36" y="88" fill="{TEXT_SECONDARY}" font-family="{FONT_STACK}" font-size="15">Bjorn is the AI bug hunter I built. Maintainers reviewed and merged every fix.</text>'
-    )
-    metrics = [
-        ("Bugs slayed", format_int(sum(len(project["fixes"]) for project in projects))),
-        ("Projects defended", format_int(len(projects))),
-        ("Their combined stars", format_stars(sum(project["stars"] for project in projects))),
+    """Draw the card: each project once, on Bjorn's scene."""
+
+    width, height = bjorn_scene.WIDTH * bjorn_scene.PIXEL, bjorn_scene.HEIGHT * bjorn_scene.PIXEL
+    total = sum(len(project["fixes"]) for project in projects)
+    label = fixes_label(projects)
+
+    def text(x: int, y: int, size: int, fill: str, value: str, extra: str = "") -> str:
+        return f'  <text x="{x}" y="{y}" fill="{fill}" font-family="{FONT_STACK}" font-size="{size}"{extra}>{escape(value)}</text>'
+
+    bold = ' font-weight="700"'
+    lines = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-labelledby="title">',
+        f'  <title id="title">{escape(label)}</title>',
+        *bjorn_scene.render_scene(),
+        text(36, 58, 28, "#FFFFFF", "Bugs slayed by Bjorn", bold),
+        text(36, 84, 15, "#A9DCC0", "my AI bug hunter"),
+        text(36, 146, 46, "#FFC76B", format_int(total), bold),
+        text(44 + 28 * len(format_int(total)), 146, 17, "#FFFFFF", f"{'bug' if total == 1 else 'bugs'} in {plural(len(projects), 'project', 'projects')}"),
     ]
-    for idx, (label, value) in enumerate(metrics):
-        x = 36 + idx * 268
-        lines.append(f'  <rect x="{x}" y="112" width="252" height="88" rx="18" fill="#0D0D0D" stroke="{GRID}"/>')
-        lines.append(
-            f'  <text x="{x + 18}" y="142" fill="{TEXT_SECONDARY}" font-family="{FONT_STACK}" font-size="14">{escape(label)}</text>'
-        )
-        lines.append(
-            f'  <text x="{x + 18}" y="180" fill="{TEXT_PRIMARY}" font-family="{FONT_STACK}" font-size="34" font-weight="700">{escape(value)}</text>'
-        )
+    shown = projects[:MAX_FIX_PROJECTS]
     for idx, project in enumerate(shown):
-        y = list_y + idx * row_h
-        if idx:
-            lines.append(f'  <line x1="36" y1="{y - 27}" x2="824" y2="{y - 27}" stroke="{GRID}"/>')
-        lines.append(
-            f'  <text x="36" y="{y}" fill="{TEXT_PRIMARY}" font-family="{FONT_STACK}" font-size="17" font-weight="700">{escape(project["name"])}</text>'
-        )
-        lines.append(
-            f'  <text x="650" y="{y}" text-anchor="end" fill="{TEXT_SECONDARY}" font-family="{FONT_STACK}" font-size="15">{format_stars(project["stars"])} stars</text>'
-        )
-        lines.append(
-            f'  <text x="824" y="{y}" text-anchor="end" fill="{TEXT_PRIMARY}" font-family="{FONT_STACK}" font-size="15">{plural(len(project["fixes"]), "fix", "fixes")}</text>'
-        )
+        y = 184 + idx * 28
+        lines.append(f"  {bjorn_scene.shamrock_icon(35, y - 15)}")
+        lines.append(text(64, y, 17, "#FFFFFF", project["name"].split("/")[1][:22], bold))
+        lines.append(text(312, y, 15, "#A9DCC0", f"{format_stars(project['stars'])} ★"))
+        lines.append(text(400, y, 15, "#FFC76B", f"×{len(project['fixes'])}", bold))
+    if len(projects) > len(shown):
+        lines.append(text(64, 184 + len(shown) * 28, 15, "#A9DCC0", f"+{len(projects) - len(shown)} more"))
     lines.append("</svg>")
     save_svg(OUTPUT_DIR / "bug-fixes.svg", lines)
 
 
-def escape_markdown(text: str) -> str:
-    return re.sub(r"([\\`*_\[\]|~@#])", r"\\\1", escape(text, quote=False))
+def fixes_label(projects: list[dict[str, Any]]) -> str:
+    total = sum(len(project["fixes"]) for project in projects)
+    return (
+        f"{plural(total, 'bug', 'bugs')} slayed by Bjorn, with fixes merged into "
+        f"{plural(len(projects), 'open-source project', 'open-source projects')}"
+    )
 
 
 def build_fixes_markdown(projects: list[dict[str, Any]]) -> str:
-    """Build the README section: the card, then a link to every fix shown."""
+    """Build the README section: the card, linked to the merged pull requests as proof."""
 
-    search = "https://github.com/search?" + urlencode(
-        {"q": f"is:pr is:merged author:{USERNAME} -user:{USERNAME}", "type": "pullrequests"}
+    query = f"is:pr is:merged author:{USERNAME} -user:{USERNAME} fix in:title"
+    search = "https://github.com/search?" + urlencode({"q": query, "type": "pullrequests"})
+    return "\n".join(
+        [
+            '<p align="center">',
+            f'  <a href="{escape(search)}"><img src="./assets/profile-stats/bug-fixes.svg" alt="{fixes_label(projects)}" width="99%" /></a>',
+            "</p>",
+        ]
     )
-    total = sum(len(project["fixes"]) for project in projects)
-    alt = f"{plural(total, 'bug', 'bugs')} slayed by Bjorn, with fixes merged into {plural(len(projects), 'open-source project', 'open-source projects')}"
-    lines = [
-        '<p align="center">',
-        f'  <a href="{escape(search)}"><img src="./assets/profile-stats/bug-fixes.svg" alt="{alt}" width="99%" /></a>',
-        "</p>",
-        "",
-        f"**Slayed by [Bjorn]({BJORN_URL})**, the AI bug hunter I built. "
-        "He finds bugs in open-source projects, proves they are real, and sends the fix. These were accepted:",
-        "",
-    ]
-    for project in projects[:MAX_FIX_PROJECTS]:
-        name = project["name"]
-        lines.append(f"- **[{escape_markdown(name)}](https://github.com/{name})**")
-        for fix in project["fixes"][:MAX_FIXES_PER_PROJECT]:
-            lines.append(f"  - {escape_markdown(fix['title'])} ([#{fix['number']}]({fix['url']}))")
-        extra = len(project["fixes"]) - MAX_FIXES_PER_PROJECT
-        if extra > 0:
-            lines.append(f"  - [and {extra} more](https://github.com/{name}/pulls?q=is%3Apr+is%3Amerged+author%3A{USERNAME})")
-    return "\n".join(lines)
 
 
 def replace_fixes_section(readme: str, section: str) -> str:

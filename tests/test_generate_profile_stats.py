@@ -95,7 +95,7 @@ class BugFixTests(TestCase):
         self.assertEqual([(p["name"], len(p["fixes"])) for p in projects], [("b/huge", 1), ("a/big", 2)])
         section = build_fixes_markdown(projects)
         self.assertIn("3 bugs slayed by Bjorn, with fixes merged into 2 open-source projects", section)
-        self.assertIn(r"Two \[x\] ([#2](https://github.com/a/big/pull/2))", section)
+        self.assertEqual(section.count("a/big"), 0)  # projects appear once, in the card
 
     def test_replace_section_is_repeatable_and_keeps_the_rest(self) -> None:
         readme = f"top\n{FIXES_START}\nold\n{FIXES_END}\nbottom\n"
