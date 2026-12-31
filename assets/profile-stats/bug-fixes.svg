@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="426" viewBox="0 0 860 426" role="img" aria-labelledby="title desc">
+  <title>Bugs fixed in other people&#x27;s projects</title>
+  <desc>Bugs fixed in other people&#x27;s projects</desc>
+  <rect x="1" y="1" width="858" height="424" rx="28" fill="#050505" stroke="#232323" stroke-width="2"/>
+  <text x="36" y="60" fill="#F7F7F7" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, monospace" font-size="24" font-weight="700">Bugs fixed in other people&#x27;s projects</text>
+  <text x="36" y="88" fill="#B8B8B8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, monospace" font-size="15">Reviewed and merged by the maintainers of open-source projects</text>
+  <rect x="36" y="112" width="252" height="88" rx="18" fill="#0D0D0D" stroke="#242424"/>
+  <text x="54" y="142" fill="#B8B8B8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, monospace" font-size="14">Bug fixes merged</text>
+  <text x="54" y="180" fill="#F7F7F7" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, monospace" font-size="34" font-weight="700">6</text>
+  <rect x="304" y="112" width="252" height="88" rx="18" fill="#0D0D0D" stroke="#242424"/>
+  <text x="322" y="142" fill="#B8B8B8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, monospace" font-size="14">Projects helped</text>
+  <text x="322" y="180" fill="#F7F7F7" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, monospace" font-size="34" font-weight="700">4</text>
+  <rect x="572" y="112" width="252" height="88" rx="18" fill="#0D0D0D" stroke="#242424"/>
+  <text x="590" y="142" fill="#B8B8B8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, monospace" font-size="14">Their combined stars</text>
+  <text x="590" y="180" fill="#F7F7F7" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, monospace" font-size="34" font-weight="700">45.6k</text>
+  <text x="36" y="244" fill="#F7F7F7" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, monospace" font-size="17" font-weight="700">ArchiveBox/ArchiveBox</text>
+  <text x="650" y="244" text-anchor="end" fill="#B8B8B8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, monospace" font-size="15">29.3k stars</text>
+  <text x="824" y="244" text-anchor="end" fill="#F7F7F7" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, monospace" font-size="15">1 fix</text>
+  <line x1="36" y1="259" x2="824" y2="259" stroke="#242424"/>
+  <text x="36" y="286" fill="#F7F7F7" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, monospace" font-size="17" font-weight="700">kyutai-labs/pocket-tts</text>
+  <text x="650" y="286" text-anchor="end" fill="#B8B8B8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, monospace" font-size="15">10.8k stars</text>
+  <text x="824" y="286" text-anchor="end" fill="#F7F7F7" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, monospace" font-size="15">1 fix</text>
+  <line x1="36" y1="301" x2="824" y2="301" stroke="#242424"/>
+  <text x="36" y="328" fill="#F7F7F7" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, monospace" font-size="17" font-weight="700">arnegiacomo/fugleramme</text>
+  <text x="650" y="328" text-anchor="end" fill="#B8B8B8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, monospace" font-size="15">4.2k stars</text>
+  <text x="824" y="328" text-anchor="end" fill="#F7F7F7" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, monospace" font-size="15">2 fixes</text>
+  <line x1="36" y1="343" x2="824" y2="343" stroke="#242424"/>
+  <text x="36" y="370" fill="#F7F7F7" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, monospace" font-size="17" font-weight="700">optiland/optiland</text>
+  <text x="650" y="370" text-anchor="end" fill="#B8B8B8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, monospace" font-size="15">1.2k stars</text>
+  <text x="824" y="370" text-anchor="end" fill="#F7F7F7" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, monospace" font-size="15">2 fixes</text>
+</svg>

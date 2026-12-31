@@ -11,7 +11,7 @@ from datetime import datetime, timezone
 from html import escape
 from pathlib import Path
 from time import sleep
-from typing import Any, Iterable
+from typing import Any, Callable, Iterable
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
@@ -19,10 +19,19 @@ from zoneinfo import ZoneInfo
 import json
 import os
 import re
+import subprocess
 
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT_DIR = ROOT / "assets" / "profile-stats"
+README_PATH = ROOT / "README.md"
+FIXES_START = "<!-- bug-fixes:start -->"
+FIXES_END = "<!-- bug-fixes:end -->"
+# Class and team repos are left out: only fixes merged into established public projects count.
+MIN_PROJECT_STARS = 100
+MAX_FIX_PROJECTS = 6
+MAX_FIXES_PER_PROJECT = 3
+FIX_TITLE_RE = re.compile(r"^(?:bug)?fix(?:\([^)]*\))?!?:\s*|^fix(?:es|ed)?\s+", re.IGNORECASE)
 API_ROOT = "https://api.github.com"
 LOCAL_TZ = ZoneInfo("America/Detroit")
 API_TIMEOUT_SECONDS = 15
@@ -403,6 +412,159 @@ def render_commits_by_month(month_labels: list[str], monthly_counts: list[int]) 
     save_svg(OUTPUT_DIR / "activity.svg", lines)
 
 
+def clean_fix_title(title: str) -> str | None:
+    """Return a readable title for a bug-fix pull request, or None if it is not a fix."""
+
+    title = " ".join(title.split())
+    match = FIX_TITLE_RE.match(title)
+    if not match:
+        return None
+    rest = title[match.end():]
+    if not rest:
+        return None
+    if ":" not in match.group():
+        rest = f"fix {rest}"
+    return rest[0].upper() + rest[1:]
+
+
+def fetch_merged_pull_requests() -> list[dict[str, Any]]:
+    """Fetch merged public pull requests in repositories the user does not own."""
+
+    query = f"is:pr is:merged is:public author:{USERNAME} -user:{USERNAME}"
+    items: list[dict[str, Any]] = []
+    for page in range(1, 11):
+        payload = github_get(
+            "/search/issues",
+            {"q": query, "sort": "created", "order": "desc", "page": page, "per_page": MAX_PAGE_SIZE},
+        )
+        if not isinstance(payload, dict) or payload.get("incomplete_results"):
+            raise GitHubApiError("Pull request search was incomplete")
+        batch = payload.get("items", [])
+        items.extend(batch)
+        if len(batch) < MAX_PAGE_SIZE:
+            break
+    return items
+
+
+def group_bug_fixes(
+    pull_requests: Iterable[dict[str, Any]],
+    get_repo: Callable[[str], dict[str, Any]],
+) -> list[dict[str, Any]]:
+    """Group merged bug fixes by project, most-starred project first."""
+
+    by_repo: dict[str, list[dict[str, Any]]] = {}
+    for item in pull_requests:
+        title = clean_fix_title(item.get("title", ""))
+        name = item.get("repository_url", "").partition("/repos/")[2]
+        if title and name:
+            by_repo.setdefault(name, []).append(
+                {"title": title, "number": int(item["number"]), "url": item["html_url"]}
+            )
+
+    projects = []
+    for name, fixes in by_repo.items():
+        repo = get_repo(name)
+        stars = int(repo.get("stargazers_count", 0))
+        if stars >= MIN_PROJECT_STARS:
+            projects.append({"name": repo.get("full_name", name), "stars": stars, "fixes": fixes})
+    return sorted(projects, key=lambda project: (-project["stars"], project["name"]))
+
+
+def format_stars(stars: int) -> str:
+    return f"{stars / 1000:.1f}k" if stars >= 1000 else str(stars)
+
+
+def plural(count: int, one: str, many: str) -> str:
+    return f"{format_int(count)} {one if count == 1 else many}"
+
+
+def render_bug_fixes(projects: list[dict[str, Any]]) -> None:
+    shown = projects[:MAX_FIX_PROJECTS]
+    list_y = 244
+    row_h = 42
+    lines = render_card_shell("Bugs fixed in other people's projects", height=list_y + len(shown) * row_h + 14)
+    lines.append(
+        f'  <text x="36" y="88" fill="{TEXT_SECONDARY}" font-family="{FONT_STACK}" font-size="15">Reviewed and merged by the maintainers of open-source projects</text>'
+    )
+    metrics = [
+        ("Bug fixes merged", format_int(sum(len(project["fixes"]) for project in projects))),
+        ("Projects helped", format_int(len(projects))),
+        ("Their combined stars", format_stars(sum(project["stars"] for project in projects))),
+    ]
+    for idx, (label, value) in enumerate(metrics):
+        x = 36 + idx * 268
+        lines.append(f'  <rect x="{x}" y="112" width="252" height="88" rx="18" fill="#0D0D0D" stroke="{GRID}"/>')
+        lines.append(
+            f'  <text x="{x + 18}" y="142" fill="{TEXT_SECONDARY}" font-family="{FONT_STACK}" font-size="14">{escape(label)}</text>'
+        )
+        lines.append(
+            f'  <text x="{x + 18}" y="180" fill="{TEXT_PRIMARY}" font-family="{FONT_STACK}" font-size="34" font-weight="700">{escape(value)}</text>'
+        )
+    for idx, project in enumerate(shown):
+        y = list_y + idx * row_h
+        if idx:
+            lines.append(f'  <line x1="36" y1="{y - 27}" x2="824" y2="{y - 27}" stroke="{GRID}"/>')
+        lines.append(
+            f'  <text x="36" y="{y}" fill="{TEXT_PRIMARY}" font-family="{FONT_STACK}" font-size="17" font-weight="700">{escape(project["name"])}</text>'
+        )
+        lines.append(
+            f'  <text x="650" y="{y}" text-anchor="end" fill="{TEXT_SECONDARY}" font-family="{FONT_STACK}" font-size="15">{format_stars(project["stars"])} stars</text>'
+        )
+        lines.append(
+            f'  <text x="824" y="{y}" text-anchor="end" fill="{TEXT_PRIMARY}" font-family="{FONT_STACK}" font-size="15">{plural(len(project["fixes"]), "fix", "fixes")}</text>'
+        )
+    lines.append("</svg>")
+    save_svg(OUTPUT_DIR / "bug-fixes.svg", lines)
+
+
+def escape_markdown(text: str) -> str:
+    return re.sub(r"([\\`*_\[\]|~@#])", r"\\\1", escape(text, quote=False))
+
+
+def build_fixes_markdown(projects: list[dict[str, Any]]) -> str:
+    """Build the README section: the card, then a link to every fix shown."""
+
+    search = "https://github.com/search?" + urlencode(
+        {"q": f"is:pr is:merged author:{USERNAME} -user:{USERNAME}", "type": "pullrequests"}
+    )
+    total = sum(len(project["fixes"]) for project in projects)
+    alt = f"{plural(total, 'bug fix', 'bug fixes')} merged into {plural(len(projects), 'open-source project', 'open-source projects')}"
+    lines = [
+        '<p align="center">',
+        f'  <a href="{escape(search)}"><img src="./assets/profile-stats/bug-fixes.svg" alt="{alt}" width="99%" /></a>',
+        "</p>",
+        "",
+    ]
+    for project in projects[:MAX_FIX_PROJECTS]:
+        name = project["name"]
+        lines.append(f"- **[{escape_markdown(name)}](https://github.com/{name})**")
+        for fix in project["fixes"][:MAX_FIXES_PER_PROJECT]:
+            lines.append(f"  - {escape_markdown(fix['title'])} ([#{fix['number']}]({fix['url']}))")
+        extra = len(project["fixes"]) - MAX_FIXES_PER_PROJECT
+        if extra > 0:
+            lines.append(f"  - [and {extra} more](https://github.com/{name}/pulls?q=is%3Apr+is%3Amerged+author%3A{USERNAME})")
+    return "\n".join(lines)
+
+
+def replace_fixes_section(readme: str, section: str) -> str:
+    start, end = readme.find(FIXES_START), readme.find(FIXES_END)
+    if start < 0 or end < start:
+        raise ValueError("README is missing the bug-fixes markers")
+    return f"{readme[:start]}{FIXES_START}\n{section}\n{readme[end:]}"
+
+
+def update_bug_fixes() -> None:
+    projects = group_bug_fixes(fetch_merged_pull_requests(), lambda name: github_get(f"/repos/{name}"))
+    if not projects:
+        return  # keep the last good section instead of publishing an empty one
+    render_bug_fixes(projects)
+    readme = README_PATH.read_text(encoding="utf-8")
+    README_PATH.write_text(replace_fixes_section(readme, build_fixes_markdown(projects)), encoding="utf-8")
+    if os.environ.get("GITHUB_ACTIONS") == "true":
+        # The workflow only stages assets/profile-stats, so stage the README here to go in the same commit.
+        subprocess.run(["git", "add", "README.md"], cwd=ROOT, check=True)
+
+
 def main() -> None:
     user = fetch_user()
     repos = fetch_repos()
@@ -413,6 +575,7 @@ def main() -> None:
     render_overview(user, repos, top_card_height)
     render_languages(languages or [("No language data yet", 1)])
     render_commits_by_month(month_labels, month_counts)
+    update_bug_fixes()
 
 
 if __name__ == "__main__":
