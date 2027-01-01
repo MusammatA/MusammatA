@@ -4,7 +4,7 @@
 
 <!-- bug-fixes:start -->
 <p align="center">
-  <a href="https://github.com/search?q=is%3Apr+is%3Amerged+author%3AMusammatA+-user%3AMusammatA+fix+in%3Atitle&amp;type=pullrequests"><img src="./assets/profile-stats/bug-fixes.svg" alt="6 bugs slayed by Bjorn, with fixes merged into 4 open-source projects" width="99%" /></a>
+  <a href="https://github.com/search?q=is%3Apr+is%3Amerged+author%3AMusammatA+-user%3AMusammatA+fix+in%3Atitle&amp;type=pullrequests"><img src="./assets/profile-stats/bug-fixes.svg" alt="7 bugs slayed by Bjorn, with fixes merged into 5 open-source projects" width="99%" /></a>
 </p>
 <!-- bug-fixes:end -->
 
