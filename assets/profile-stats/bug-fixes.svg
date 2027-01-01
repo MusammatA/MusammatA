@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="860" height="400" viewBox="0 0 860 400" role="img" aria-labelledby="title">
-  <title id="title">7 bugs slayed by Bjorn, with fixes merged into 5 open-source projects</title>
+  <title id="title">8 bugs slayed by Bjorn, with fixes merged into 6 open-source projects</title>
   <defs>
     <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#07202a"/><stop offset="1" stop-color="#1d6455"/></linearGradient>
     <radialGradient id="glow" cx=".56" cy=".78" r=".34"><stop offset="0" stop-color="#f0a552" stop-opacity=".7"/><stop offset="1" stop-color="#f0a552" stop-opacity="0"/></radialGradient>
@@ -152,8 +152,8 @@
   <rect x="2" y="2" width="856" height="396" rx="27" fill="none" stroke="#8a5a30" stroke-width="4"/>
   <text x="36" y="58" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, monospace" font-size="28" font-weight="700">Bugs slayed by Bjorn</text>
   <text x="36" y="84" fill="#A9DCC0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, monospace" font-size="15">my AI bug hunter</text>
-  <text x="36" y="146" fill="#FFC76B" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, monospace" font-size="46" font-weight="700">7</text>
-  <text x="72" y="146" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, monospace" font-size="17">bugs in 5 projects</text>
+  <text x="36" y="146" fill="#FFC76B" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, monospace" font-size="46" font-weight="700">8</text>
+  <text x="72" y="146" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, monospace" font-size="17">bugs in 6 projects</text>
   <path fill="#f2f6f8" d="M40 168h2v2h-2zM42 168h2v2h-2zM44 168h2v2h-2zM38 170h2v2h-2zM46 170h2v2h-2zM48 170h2v2h-2zM36 172h2v2h-2zM36 174h2v2h-2zM38 176h2v2h-2zM40 178h2v2h-2z"/><path fill="#afb8c2" d="M40 170h2v2h-2zM42 170h2v2h-2zM44 170h2v2h-2zM38 172h2v2h-2zM40 172h2v2h-2zM42 172h2v2h-2zM44 172h2v2h-2zM46 172h2v2h-2zM38 174h2v2h-2zM40 174h2v2h-2zM42 174h2v2h-2zM44 174h2v2h-2zM40 176h2v2h-2zM42 176h2v2h-2z"/><path fill="#b0763c" d="M48 172h2v2h-2zM46 174h2v2h-2zM48 174h2v2h-2zM44 176h2v2h-2zM46 176h2v2h-2zM42 178h2v2h-2zM44 178h2v2h-2zM42 180h2v2h-2zM44 180h2v2h-2zM44 182h2v2h-2zM46 182h2v2h-2zM46 184h2v2h-2zM48 184h2v2h-2zM48 186h2v2h-2zM50 186h2v2h-2z"/>
   <text x="64" y="184" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, monospace" font-size="17" font-weight="700">ArchiveBox</text>
   <text x="312" y="184" fill="#A9DCC0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, monospace" font-size="15">29.3k ★</text>
@@ -170,5 +170,5 @@
   <text x="64" y="268" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, monospace" font-size="17" font-weight="700">fugleramme</text>
   <text x="312" y="268" fill="#A9DCC0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, monospace" font-size="15">4.2k ★</text>
   <text x="400" y="268" fill="#FFC76B" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, monospace" font-size="15" font-weight="700">×2</text>
-  <text x="64" y="296" fill="#A9DCC0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, monospace" font-size="15">+1 more</text>
+  <text x="64" y="296" fill="#A9DCC0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, monospace" font-size="15">+2 more</text>
 </svg>
